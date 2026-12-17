@@ -1,3 +1,8 @@
+v17 2026-12-17
+
+        * Work around bug in MSVC 19.51. Thank you David Hunter for
+          reporting the issue and Richard Thomson for submitting the fix.
+
 v16 2026-07-15
 
         * Fixed a bug with strong::range that could not handle types
