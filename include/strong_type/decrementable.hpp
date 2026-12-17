@@ -33,7 +33,11 @@ struct decrementable
         static constexpr bool is_nothrow = noexcept(--std::declval<underlying_type_t<T>&>());
 
     public:
-        friend STRONG_CONSTEXPR T& operator--(T& t) noexcept(is_nothrow)
+        friend
+        STRONG_CONSTEXPR
+        T&
+        operator--(T& t)
+        noexcept(is_nothrow)
         {
             --value_of(t);
             return t;
