@@ -101,9 +101,12 @@ public:
         return *value_of(self);
     }
 
+    // A template, so that a dereference that returns a value (a proxy) only
+    // removes operator->, and does not break the whole modifier.
+    template <typename TT = T>
     STRONG_NODISCARD
     STRONG_CONSTEXPR
-    decltype(&(*std::declval<const T&>())) operator->() const { return &operator*();}
+    decltype(&(*std::declval<const TT&>())) operator->() const { return &operator*();}
 };
 
 }
