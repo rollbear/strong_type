@@ -39,3 +39,13 @@ TEST_CASE("iterators work with algorithms")
     REQUIRE(vb[0] == 2);
     REQUIRE(vb[7] == 23);
 }
+
+TEST_CASE("iterator with a dereference that returns a value has no operator->")
+{
+  std::vector<bool> v{true, false};
+  using iter = strong::type<std::vector<bool>::iterator, struct proxy_, strong::iterator>;
+  iter i{v.begin()};
+  REQUIRE(*i);
+  ++i;
+  REQUIRE_FALSE(*i);
+}
