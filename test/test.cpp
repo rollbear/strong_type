@@ -546,6 +546,14 @@ static_assert(std::is_nothrow_move_assignable<regint>{},"");
 static_assert(is_strong_swappable_with<regint,regint>{},"");
 static_assert(is_equal_comparable<regint>{},"");
 
+using dcsrint = strong::type<int, struct dcsrint_, strong::semiregular, strong::default_constructible>;
+static_assert(std::is_nothrow_default_constructible<dcsrint>{},"");
+static_assert(value_of(dcsrint{}) == 0, "");
+
+using dcregint = strong::type<int, struct dcregint_, strong::regular, strong::default_constructible>;
+static_assert(std::is_nothrow_default_constructible<dcregint>{},"");
+static_assert(value_of(dcregint{}) == 0, "");
+
 using ibde = strong::type<int, struct ibdre_, strong::convertible_to<bool,double>>;
 static_assert(strong::type_is_v<ibde, strong::convertible_to<bool, double>>, "");
 static_assert(strong::type_is_v<ibde, strong::convertible_to<double, bool>>, "");
