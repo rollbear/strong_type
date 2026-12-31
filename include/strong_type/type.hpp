@@ -68,6 +68,28 @@ constexpr bool supports_default_construction(
     return true;
 }
 
+template <typename Base, typename = void>
+struct has_default_constructible : std::false_type {};
+
+template <typename Base>
+struct has_default_constructible<Base, impl::void_t<decltype(
+    impl::supports_default_construction(static_cast<const Base*>(nullptr)))>>
+    : std::true_type {};
+
+constexpr bool any_of(std::initializer_list<bool> values)
+{
+    for (bool value : values)
+    {
+        if (value) { return true; }
+    }
+    return false;
+}
+
+// deduction from Type is ambiguous if several modifiers have a default_constructible base
+template <typename Type, typename ... M>
+constexpr bool enables_default_construction
+    = impl::any_of({has_default_constructible<modifier<M, Type>>::value...});
+
 template<typename T, typename ... V>
 using WhenConstructible = std::enable_if_t<std::is_constructible<T, V...>::value>;
 
@@ -96,8 +118,7 @@ public:
     }
 
     template<typename type_ = type,
-        bool = impl::supports_default_construction(
-            static_cast<type_ *>(nullptr))>
+        typename = std::enable_if_t<impl::enables_default_construction<type_, M...>>>
     constexpr
     type()
     noexcept(noexcept(T{}))
